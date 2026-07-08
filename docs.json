@@ -57,6 +57,7 @@
       {
         "group": "FiveM",
         "pages": [
+          "games/fivem/setup",
           "games/fivem/overview",
           "games/fivem/server-cfg",
           "games/fivem/startup-issues",
