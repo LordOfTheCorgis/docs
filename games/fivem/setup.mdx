@@ -3,7 +3,13 @@ title: "Full Setup Guide"
 description: "Take a fresh FiveM server from first boot to online and joinable."
 ---
 
-This is the end-to-end path for a brand-new FiveM server on Lumix Solutions. It covers the two things people trip on most - the **txAdmin port** in the Startup tab and the **TCP/UDP endpoints** in `server.cfg` - along with everything around them.
+This is the end-to-end path for a brand-new FiveM server on Lumix Solutions. Almost every "my server won't start" or "I can't connect" ticket comes down to one of three things, so those get the most attention here:
+
+- **txAdmin port** in the Startup tab not matching your **non-primary** allocation.
+- **TCP/UDP endpoints** in `server.cfg` not matching your **primary** (game) allocation.
+- **Database** details not copied over correctly.
+
+Everything else around them is covered too.
 
 If you just ordered your server and haven't logged in yet, start with the [Quickstart](/quickstart), then come back here.
 
@@ -11,20 +17,24 @@ If you just ordered your server and haven't logged in yet, start with the [Quick
   <Step title="Grab your ports from the Network tab">
     Open the [Network](/lumi-panel/management/network) tab. Every FiveM server ships with **two allocations**:
 
-    - **Game port** - what players connect to (the default template uses `30120`).
-    - **txAdmin port** - usually aliased `tx` or `txadmin`.
+    - **Primary allocation** - the game port players connect to. This is the one marked primary in the Network tab.
+    - **Non-primary allocation** - the second port, used for txAdmin (often aliased `tx` or `txadmin`).
 
-    Note both port numbers down. You'll match your Startup variables and `server.cfg` to them in the next steps.
+    Write both numbers down exactly as they appear.
+
+    <Warning>
+      **Don't assume your ports are `30120` and `40120`.** Allocations are assigned per server and yours will almost certainly be different. Every other step on this page just means "make this setting match the allocation you wrote down" - a mismatch is the number-one cause of support tickets.
+    </Warning>
   </Step>
 
   <Step title="Set your license key and txAdmin port in Startup">
     Open the [Startup](/lumi-panel/configuration/startup) tab. Two variables matter before your first boot:
 
     - **`FIVEM_LICENSE`** - your Cfx license key. Generate one at [portal.cfx.re](https://portal.cfx.re) tied to **this server's IP** (shown in [Network](/lumi-panel/management/network)), then paste it in.
-    - **`TXADMIN_PORT`** - must match the **txAdmin port** from Step 1. If this doesn't match your allocation, txAdmin won't be reachable and the port will be refused on boot.
+    - **`TXADMIN_PORT`** - must match your **non-primary allocation** from Step 1. If this doesn't match, txAdmin won't be reachable and the port is refused on boot.
 
     <Warning>
-      The txAdmin port variable has to equal the txAdmin allocation exactly. A mismatch here is the single most common reason txAdmin "won't load" on a new server - the server boots, but nothing is listening on the port you're trying to open.
+      The txAdmin port variable has to equal your non-primary allocation exactly. A mismatch here is the single most common reason txAdmin "won't load" on a new server - the server boots, but nothing is listening on the port you're trying to open.
     </Warning>
   </Step>
 
@@ -35,21 +45,21 @@ If you just ordered your server and haven't logged in yet, start with the [Quick
     [txAdmin] PIN to setup the admin account: 1234
     ```
 
-    Open txAdmin in your browser at `http://YOUR_IP:TXADMIN_PORT` (using the txAdmin port from Step 1), enter the PIN, and create your admin account. Save the credentials - the PIN won't be reprinted. Lost it? Run `txaPin` in the console for a fresh one. See [txAdmin](/games/fivem/txadmin) for the full walkthrough.
+    Open txAdmin in your browser at `http://YOUR_IP:TXADMIN_PORT` (using your non-primary allocation from Step 1), enter the PIN, and create your admin account. Save the credentials - the PIN won't be reprinted. Lost it? Run `txaPin` in the console for a fresh one. See [txAdmin](/games/fivem/txadmin) for the full walkthrough.
   </Step>
 
   <Step title="Fix the TCP/UDP endpoints in server.cfg">
-    Open the [Files](/lumi-panel/management/files) tab and edit `server.cfg` in your server root (or use txAdmin's built-in cfg editor). Find the endpoint lines - they tell FiveM which port to listen on, and they **must match your game port** from Step 1:
+    Open the [Files](/lumi-panel/management/files) tab and edit `server.cfg` in your server root (or use txAdmin's built-in cfg editor). Find the endpoint lines - they tell FiveM which port to listen on, and they **must match your primary allocation** from Step 1:
 
     ```cfg
     endpoint_add_tcp "0.0.0.0:30120"
     endpoint_add_udp "0.0.0.0:30120"
     ```
 
-    If your game allocation isn't `30120`, change **both** lines to your allocated port. On Lumix Solutions these are usually pre-filled to match your allocation - don't change them unless the port is wrong.
+    If your primary allocation isn't `30120`, change **both** lines to that port. On Lumix Solutions these are usually pre-filled to match your allocation - don't change them unless the port is wrong.
 
     <Warning>
-      The TCP and UDP endpoints must use the **same port** as each other, and that port must match your game allocation. A port here that doesn't match your allocation means players can't connect and your server won't list.
+      The TCP and UDP endpoints must use the **same port** as each other, and that port must match your primary allocation. A port here that doesn't match means players can't connect and your server won't list.
     </Warning>
   </Step>
 
@@ -101,8 +111,8 @@ If you just ordered your server and haven't logged in yet, start with the [Quick
 | Setting | Where | Must match |
 | --- | --- | --- |
 | `FIVEM_LICENSE` | Startup tab | Generated against this server's IP |
-| `TXADMIN_PORT` | Startup tab | txAdmin allocation in Network |
-| `endpoint_add_tcp` / `endpoint_add_udp` | `server.cfg` | Game allocation in Network (same port for both) |
+| `TXADMIN_PORT` | Startup tab | Non-primary allocation in Network |
+| `endpoint_add_tcp` / `endpoint_add_udp` | `server.cfg` | Primary allocation in Network (same port for both) |
 | `mysql_connection_string` | `server.cfg` | Database endpoint, not `localhost` |
 
 ## If it won't come up
