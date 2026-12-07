@@ -1,0 +1,44 @@
+---
+title: "Software and mods"
+description: "Install Fabric, Paper, or Vanilla, and add Fabric mods from Modrinth."
+---
+
+## Which software should I pick
+
+| Software | Pick it when |
+| --- | --- |
+| **Vanilla** | You want the game exactly as Mojang ships it. |
+| **Paper** | You want a faster server and plugin support, and players use the normal game client. |
+| **Fabric** | You want mods. Players usually need matching mods on their own computers. |
+
+## Install software and mods
+
+Open **Minecraft** under **Configuration** in the sidebar. Choose the software and a game version. For Fabric, you can also browse and install mods from Modrinth that match your game version and work on servers.
+
+Before anything changes, Lumi-Panel shows a preview with the exact files it will add and any required dependencies. The preview expires after ten minutes. Forge and modpacks aren't included.
+
+- Your server has to be **stopped**, and only one install can run at a time. You can cancel a queued install from the history.
+- Replaced jars are kept in `/.lumi-installs/<id>/previous`, and ordinary failures restore them automatically.
+- Lumi-Panel takes a [safety backup](/lumi-panel/management/backups#automatic-safety-backups) first when your plan has room.
+- Worlds, `eula.txt`, and your other config files are not touched.
+
+<Warning>
+  Mods you uploaded yourself aren't tracked. Check the file manager for duplicates or conflicts before you start.
+</Warning>
+
+## Warnings before you install
+
+The preview checks two common mistakes:
+
+- **Java too old.** It tells you which Java your chosen version needs and which image on [Startup](/lumi-panel/configuration/startup) to pick. You can install first and switch the image after.
+- **Client-only mods.** It warns you if a mod only works on players' computers, such as shaders and minimaps. Those don't belong on a server.
+
+| Minecraft version | Java needed |
+| --- | --- |
+| 1.17 | 16 |
+| 1.18 to 1.20.4 | 17 |
+| 1.20.5 and newer | 21 |
+
+## Players need matching mods
+
+Server-side mods usually don't require anything from players. Mods that add blocks, items, or mobs do, and every player has to install the same mods and versions to join. If players can't connect after a mod install, see [Troubleshooting](/games/minecraft/troubleshooting).
