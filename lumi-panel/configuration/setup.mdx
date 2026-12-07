@@ -1,0 +1,39 @@
+---
+title: "Setup wizards"
+description: "Guided first-time setup for FiveM servers and Discord bots."
+---
+
+**Setup** is under **Settings** in the sidebar, for the server owner. It walks you through the few things a new server needs, checks each answer before moving on, and fills in the right settings for you. You can skip it, and you can run it again later.
+
+<Note>
+  Setup only shows for servers that have a wizard: **FiveM** and **Discord bot** servers.
+</Note>
+
+## New FiveM server
+
+The wizard asks for:
+
+- Your **FiveM license key**
+- A **server name** and **player slots**
+- Whether to use **txAdmin**
+
+If you turn txAdmin off and your server has no `server.cfg` yet, the wizard writes a minimal one (without your license key in it). If you use txAdmin, the last screen tells you which recipe to pick inside txAdmin. See [txAdmin](/games/fivem/txadmin).
+
+## New Discord bot
+
+The wizard asks for:
+
+- Your bot's **entry file**
+- Your **bot token**
+- Optional **packages** to install (plain package names only)
+- Whether to start the bot when you finish
+
+Dependencies listed in your `package.json` or requirements file are installed on every start.
+
+## How your secrets are handled
+
+Your license key and bot token go into a hidden [Startup](/lumi-panel/configuration/startup) variable, never into a file in your server. After the wizard, the Startup tab shows them as hidden, and they stay out of the [Activity](/lumi-panel/general/activity) log.
+
+## Not applied
+
+If your server's software doesn't have a field the wizard wants to fill, or the value doesn't pass that field's rules, the wizard lists it under **Not applied** instead of failing quietly. Set those by hand on [Startup](/lumi-panel/configuration/startup).
