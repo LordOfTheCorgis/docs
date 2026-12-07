@@ -29,9 +29,22 @@ The server is stopped during a restore and started again when it completes.
 - **Download** pulls the backup as a `.tar.gz` to your machine.
 - **Delete** is permanent and ignores the lock flag once confirmed.
 
+## Automatic safety backups
+
+Before some risky changes, Lumi-Panel takes a named backup first. You'll see **Backing up first** while it runs, and the change only happens once the backup is done. This covers:
+
+- Installing Minecraft server software or swapping the server jar
+- Applying a Minecraft startup flags preset
+- Saving changes on the [Config](/lumi-panel/configuration/game-config) page (Arma Reforger, ARK, Factorio, Terraria, Hytale)
+- Saving [Palworld](/games/palworld/overview) game settings
+
+A save that changes nothing doesn't make a backup. Safety backups use one of your normal backup slots, and Lumi-Panel never deletes one of your backups to make room. If your plan has no free slot, or the backup can't start, you're asked whether to **Continue without a backup?** instead of being blocked.
+
+You also get a notification when a backup finishes or fails.
+
 ## Limits and rotation
 
-Each plan includes a number of backup slots. When you hit the cap, the oldest **unlocked** backup is removed when you create a new one. Locked backups are never auto-removed.
+Each plan includes a number of backup slots. When you hit the cap, the oldest **unlocked** backup is removed when you create a new one. Locked backups are never auto-removed. The [Recycle Bin](/lumi-panel/management/files#recycle-bin) is left out of every backup.
 
 <Tip>
   Pair Backups with [Schedules](/lumi-panel/configuration/schedules) to run a backup every night at 4am - set and forget.
