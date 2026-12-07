@@ -1,0 +1,56 @@
+---
+title: "Terraria"
+description: "Run a TShock Terraria server on Lumi-Panel."
+---
+
+Lumix Solutions runs Terraria on **TShock**, the server software that adds permissions, groups, and admin commands to vanilla Terraria. Your server starts in a few minutes after checkout.
+
+## First start
+
+<Steps>
+  <Step title="Start the server">
+    Open the [Console](/lumi-panel/general/console) and press **Start**. The first start downloads the runtime and generates your world, which takes about a minute. Watch for `Server started`.
+  </Step>
+  <Step title="Join and set up TShock">
+    The console prints a line like `To setup the server, join the game and type /setup 1234567`. Join your server in Terraria, then type that command in the in-game chat. This makes you the server's superadmin.
+  </Step>
+  <Step title="Share your address">
+    Players connect to the **Address** shown on the right of the Console. You can also claim a friendlier name on [Subdomains](/lumi-panel/management/subdomains).
+  </Step>
+</Steps>
+
+<Warning>
+  The setup code only works until it's used, and it's meant for you. Don't paste it in a public channel.
+</Warning>
+
+## Settings you can change
+
+- **World name** - on [Startup](/lumi-panel/configuration/startup). The default is `world`. Restart the server to use a different world file name.
+- **Server settings** - name, player slots, PvP mode, whitelist, and backups, from a form on the [Config](/lumi-panel/configuration/game-config) page.
+- **Max players, world size, and TShock version** - shown on Startup as read only. They're set when your server is created, so [open a ticket](https://billing.lumixsolutions.org/submitticket.php) if you need one changed.
+
+World size is chosen at creation: 1 is small, 2 is medium, and 3 is large.
+
+## Mods and plugins
+
+TShock plugins go in the `ServerPlugins` folder. Upload them from [Files](/lumi-panel/management/files), then **Restart**.
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="The server stops with You must install or update .NET">
+    Your server's Docker image has an older .NET than your TShock needs. Open [Startup](/lumi-panel/configuration/startup), choose **Dotnet 9** or newer in the **Docker Image** list, and start the server again. New Terraria servers already start on .NET 9. If you only see one image in the list, [open a ticket](https://billing.lumixsolutions.org/submitticket.php) and we'll switch it for you.
+  </Accordion>
+
+  <Accordion title="Players can't connect">
+    Check that they're using the address and port shown on the Console, and that the server says `Server started`. In [Network](/lumi-panel/management/network), confirm your primary allocation matches that port.
+  </Accordion>
+
+  <Accordion title="The server crashed">
+    Open [Crash Reports](/lumi-panel/general/crash-reports) for the cause and steps. If it doesn't match a known problem, press **Get help with this** and we'll take a look.
+  </Accordion>
+</AccordionGroup>
+
+<Tip>
+  Take a [backup](/lumi-panel/management/backups) before you change your world or add plugins.
+</Tip>
