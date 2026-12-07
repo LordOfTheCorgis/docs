@@ -1,0 +1,47 @@
+---
+title: "server.properties"
+description: "The Minecraft server settings most owners change, and what each one does."
+---
+
+`server.properties` sits in the root of your server files. Open it in [Files](/lumi-panel/management/files), change a value, save, and restart the server. Most changes only apply on the next start.
+
+## Common settings
+
+| Key | What it does |
+| --- | --- |
+| `motd` | The server description players see in the list. |
+| `max-players` | How many players can be online at once. |
+| `difficulty` | `peaceful`, `easy`, `normal`, or `hard`. |
+| `gamemode` | The mode new players start in, such as `survival` or `creative`. |
+| `pvp` | `true` lets players hurt each other. |
+| `hardcore` | `true` bans a player after they die. |
+| `view-distance` | Chunks sent to each player. Lower means less load. |
+| `simulation-distance` | How far around players the world keeps running. |
+| `white-list` | `true` limits the server to players you add. |
+| `enforce-whitelist` | `true` removes non-listed players already online when it turns on. |
+| `online-mode` | `true` checks players against Minecraft accounts. Leave it on. |
+| `level-name` | The world folder. See [Worlds](/games/minecraft/worlds). |
+| `level-seed` | The seed used when a new world is created. |
+| `spawn-protection` | Radius around spawn that only operators can change. |
+| `allow-flight` | Lets players fly without being kicked. Some mods need it. |
+| `enable-command-block` | Allows command blocks to run. |
+
+<Warning>
+  Don't change `server-port`. Your server's port is assigned by Lumix, and a different value stops players from reaching it.
+</Warning>
+
+<Warning>
+  Turning `online-mode` off lets anyone join under any name, including yours. Only do it if you know why.
+</Warning>
+
+## Whitelist
+
+With `white-list=true`, add players from the Console:
+
+```text
+whitelist add <name>
+```
+
+## Resource pack
+
+Set `resource-pack` to a direct download link for a `.zip` pack, and set `require-resource-pack=true` if players must accept it. Host the file somewhere reliable, since every joining player downloads it.
