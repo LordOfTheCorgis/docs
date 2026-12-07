@@ -34,12 +34,14 @@ To setup the server, join the game and type /setup 1234567
 
 1. Join your server in Terraria (see step 3).
 2. Type `/setup` and your code in the in-game chat.
-3. Follow the messages TShock sends. It walks you through creating a permanent account, using a command like `/user add <name> <password> superadmin`, and then signing in with `/login <name> <password>`.
+3. Create your permanent account in the `owner` group: `/user add <name> <password> owner`.
+4. Sign in with `/login <name> <password>`.
+5. Type `/setup` once more to turn the setup code off. Your server is ready.
 
-The setup code stays in the console until setup is finished. It's also saved in `tshock/setup-code.txt`. Don't share it.
+The setup code stays in the console until you turn it off with the final `/setup`. It's also saved in `tshock/setup-code.txt`. Don't share it.
 
 <Warning>
-  Choose a password you don't use anywhere else. Anyone who gets a `superadmin` login controls your whole server.
+  Choose a password you don't use anywhere else. Anyone who gets your `owner` login controls your whole server. Give other staff a limited group instead - see [Admin and permissions](/games/terraria/admin-and-permissions).
 </Warning>
 
 ## 3. Connect
