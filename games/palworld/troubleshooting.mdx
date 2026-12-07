@@ -1,0 +1,32 @@
+---
+title: "Troubleshooting"
+description: "Fixes for Palworld settings that won't stick, joining problems, and crashes."
+---
+
+## My settings changes don't do anything
+
+1. Stop the server before you save in the settings editor, then start it again afterward.
+2. Check the Palworld page for a `WorldOption.sav` warning. If it shows, use **Set WorldOption.sav aside** and restart. See [Game settings](/games/palworld/game-settings#worldoption-sav-can-override-your-settings).
+3. Server name, passwords, player limit, and platform are on [Startup](/lumi-panel/configuration/startup), not in the editor.
+
+## The settings editor is empty or skips settings
+
+The config folder appears after the first start. Start the server once, let it load, stop it, and reopen the editor. Settings the file doesn't already contain are skipped and listed.
+
+## My server name won't save
+
+Names and descriptions can't contain `"`, `\`, `$`, or a backtick.
+
+## Players can't join
+
+- Check the **server password** with the player.
+- Make sure the platform they play on is allowed in the crossplay setting on Startup: Steam, Xbox, PS5, or Mac.
+- Confirm the server finished loading before they tried.
+
+## The server lags or runs out of memory
+
+Set up Safe restart and lower the settings that cost performance. See [Performance and restarts](/games/palworld/performance).
+
+## The server crashed
+
+Open [Crash reports](/lumi-panel/general/crash-reports) for the console log around it. Palworld crash explanations in the panel are not yet verified against real crashes, so treat the suggested cause as a hint. [Contact support](/lumi-panel/general/get-help) with the log if it keeps happening.
