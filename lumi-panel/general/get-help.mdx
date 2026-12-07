@@ -1,0 +1,36 @@
+---
+title: "Get help with this"
+description: "Open a support ticket from the panel with your console, crash report, and server details already attached."
+---
+
+**Get help with this** opens a support ticket with the details we'd otherwise ask you for, so the first reply is an answer instead of "please send your logs."
+
+## Where to find it
+
+- On the [Console](/lumi-panel/general/console), in the strip under the crash card.
+- On the crash card, as **Send this to support**.
+- On the [Crash Reports](/lumi-panel/general/crash-reports) page, as **Send this crash to support** under each report.
+
+You need console access on the server to use it.
+
+## What gets attached
+
+The dialog lists each piece and lets you open it to read the exact text before anything is sent. Every piece is ticked by default, and you can untick any of them.
+
+| Piece | What it contains |
+| --- | --- |
+| **Server details** | Server name and ID, game, egg, Docker image, node, limits |
+| **Recent console output** | The last 100 lines of your console |
+| **Crash report** | The cause, the explanation, and the log the node captured |
+| **Resource use** | State, CPU, memory, disk, and uptime |
+| **Recent activity** | The last 3 panel events (name and time only, no IP) |
+
+## Passwords and keys are removed
+
+Lumi-Panel strips secrets such as passwords, tokens, license keys, and webhook URLs before anything leaves your browser's view. If it can't clean a piece safely, that piece is marked and can't be ticked - you can still send the rest. Nothing unredacted is ever sent.
+
+<Note>
+  Redaction can't catch a password typed in plain prose. If you wrote one in a message to support, remove it first.
+</Note>
+
+If the support integration isn't available, the button takes you to the normal [ticket form](https://billing.lumixsolutions.org/submitticket.php) instead.
