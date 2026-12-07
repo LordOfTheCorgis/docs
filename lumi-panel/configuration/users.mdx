@@ -3,16 +3,33 @@ title: "Users"
 description: "Invite subusers and control exactly what they can do."
 ---
 
+<Note>
+  **Users** sits under **Access** in the sidebar, next to [Activity](/lumi-panel/general/activity).
+</Note>
+
 The **Users** tab manages **subusers** - additional Lumi-Panel accounts you grant access to your server. Use it for co-admins, developers, moderators, or anyone else who needs panel access without sharing your password.
 
 ## Inviting a subuser
 
 1. Click **New User**.
 2. Enter their email address. They must already have a Lumi-Panel account (or will be prompted to make one).
-3. Tick the permissions you want to grant.
+3. Pick a role card, or tick the permissions you want to grant by hand.
 4. Click **Invite**.
 
 The subuser appears on their dashboard immediately.
+
+## Role templates
+
+Role cards fill in the permission boxes for you. Pick one, then adjust if you need to - changing any box switches the card to **Custom**.
+
+| Role | What they can do |
+| --- | --- |
+| **Developer** | Console and power controls, full file access including SFTP, edit startup variables, and manage databases (including viewing the password). No backups, schedules, network, or settings. |
+| **Moderator** | Console and power controls, and see the player list. No file access. |
+| **Viewer** | Watch console output and live stats. Can't type commands or change anything. |
+| **Custom** | Exactly the boxes you tick. |
+
+You can only grant permissions you hold yourself. Billing never appears here: it lives under your own Billing Portal login and is never shared with subusers.
 
 ## Permissions
 
