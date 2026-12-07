@@ -10,9 +10,25 @@ The **Files** tab is a full file manager for your server's working directory (`/
 - **Navigate** any directory by clicking into it. Breadcrumbs at the top take you back up.
 - **Upload** files via drag-and-drop or the **Upload** button. Large uploads are best handled over SFTP.
 - **Create** new files and folders with the **New File** / **New Folder** buttons.
+- **Launch SFTP** opens an `sftp://` link for your server in your SFTP app. See [Settings](/lumi-panel/general/settings).
 - **Edit** text files inline in a Monaco-powered editor with syntax highlighting.
-- **Rename, move, copy, archive, unarchive, or delete** files from the row actions.
+- **Rename, move, copy, archive, unarchive, or delete** files from the row actions. Deleted files go to the [Recycle Bin](#recycle-bin).
 - **Download** any file directly to your machine.
+
+## Recycle Bin
+
+Deleting a file or folder in the file manager moves it into the **Recycle Bin** instead of erasing it. Press **Recycle Bin** in the toolbar to see what you've deleted.
+
+- **Restore** puts an item back where it was. If something with the same name is there now, the restored item becomes `name (restored 1).ext` so nothing is overwritten.
+- **Delete forever** removes one item for good.
+- **Empty bin** removes everything in it.
+- **Keep for** sets how long deleted items stay: 7, 14, 21, or 30 days. The default is 7.
+
+<Warning>
+  Deleted items still live on your server's disk, so they count against your disk limit until they expire or you empty the bin. On a full disk you can still delete, but space only frees up once the bin is emptied. Deleting something already inside the bin is permanent.
+</Warning>
+
+[Backups](/lumi-panel/management/backups) skip the bin, so it never makes your backups bigger. It shows up in the file list as a `.trash` folder - leave it alone and use the **Recycle Bin** button.
 
 ## Archives
 
