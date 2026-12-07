@@ -1,0 +1,68 @@
+---
+title: "Setup guide"
+description: "Start your Terraria server, create your admin account, and get your friends connected."
+---
+
+This guide takes a new Terraria server from checkout to a world your friends can join.
+
+## Before you begin
+
+- Your server is created automatically after checkout. Sign in to [Lumi-Panel](https://panel.lumixsolutions.org) and open it.
+- Every player needs the same Terraria version as your server. The console shows it on start as `Terraria Server v1.4.5.8`.
+
+## 1. Start the server
+
+<Steps>
+  <Step title="Press Start">
+    Open the [Console](/lumi-panel/general/console) and press **Start**.
+  </Step>
+  <Step title="Wait for your world">
+    On the very first start your server downloads its runtime and generates a **small** world. That takes about a minute. The console scrolls through steps such as `Generating world terrain` and `Placing life crystals`.
+  </Step>
+  <Step title="Look for the ready line">
+    When you see `Listening on port` followed by `Server started`, your server is online.
+  </Step>
+</Steps>
+
+## 2. Create your admin account
+
+TShock keeps everyone out of admin commands until you prove you own the server. The console prints a line like this:
+
+```text
+To setup the server, join the game and type /setup 1234567
+```
+
+1. Join your server in Terraria (see step 3).
+2. Type `/setup` and your code in the in-game chat.
+3. Follow the messages TShock sends. It walks you through creating a permanent account, using a command like `/user add <name> <password> superadmin`, and then signing in with `/login <name> <password>`.
+
+The setup code stays in the console until setup is finished. It's also saved in `tshock/setup-code.txt`. Don't share it.
+
+<Warning>
+  Choose a password you don't use anywhere else. Anyone who gets a `superadmin` login controls your whole server.
+</Warning>
+
+## 3. Connect
+
+<Steps>
+  <Step title="Find your address">
+    The **Address** box on the right of the [Console](/lumi-panel/general/console) shows your IP and port, for example `216.173.77.87:21855`.
+  </Step>
+  <Step title="Join in Terraria">
+    In Terraria, choose **Multiplayer**, then **Join via IP**. Enter the IP, then the port.
+  </Step>
+  <Step title="Optional: claim a nicer name">
+    [Subdomains](/lumi-panel/management/subdomains) gives you an easy-to-remember `playlumix.us` address.
+  </Step>
+</Steps>
+
+## 4. Set it up your way
+
+- Add a **join password**, turn on the whitelist, or change the PvP mode on the [Config](/lumi-panel/configuration/game-config) page. See [Server settings](/games/terraria/server-config).
+- Edit `tshock/motd.txt` and `tshock/rules.txt` in [Files](/lumi-panel/management/files).
+- Add [plugins](/games/terraria/plugins).
+- Take a [backup](/games/terraria/worlds-and-backups) before you change anything big.
+
+<Note>
+  Something not working? Check [Troubleshooting](/games/terraria/troubleshooting) first, then press **Get help with this** on the Console.
+</Note>
