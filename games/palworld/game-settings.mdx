@@ -1,0 +1,44 @@
+---
+title: "Game settings"
+description: "Edit Palworld rates, difficulty, and rules from the panel, and know which settings hurt performance."
+---
+
+The Palworld page has a settings editor for about 30 server settings. Pick a preset to fill the form, review the values, then save.
+
+## Presets
+
+| Preset | What it's for |
+| --- | --- |
+| **Default** | Palworld's standard rules. |
+| **Casual** | Gentler survival and easier progress. |
+| **Boosted** | Faster progress and bigger rewards. |
+| **Hardcore** | Harsher survival and penalties. |
+| **PvP** | Settings suited to player versus player play. |
+
+A preset only fills the form. Nothing changes on your server until you save.
+
+## Saving safely
+
+- Stop your server before saving. Palworld can overwrite the file while it runs.
+- Lumi-Panel saves a copy of your old settings as `PalWorldSettings.lumi-backup.ini` first, and **Go back to the previous version** restores it.
+- Server name, passwords, player limit, and platform come from [Startup](/lumi-panel/configuration/startup), so they aren't editable here.
+- Settings that your server's file doesn't already have are skipped and listed, never made up.
+- Restart the server after saving. Palworld reads the file at startup.
+
+## Settings that cost performance
+
+Some settings raise the load on the server. If your server lags or runs low on memory, look at these first:
+
+- Base camp worker limits, such as `BaseCampWorkerMaxNum`. More workers per base means more for the server to simulate.
+- High base counts per guild.
+- Very high player limits on small plans.
+
+Lower them one at a time and watch memory on the Console page. See [Performance and restarts](/games/palworld/performance).
+
+## WorldOption.sav can override your settings
+
+Palworld can create a `WorldOption.sav` file in your world's save folder. When it exists, it can take priority over `PalWorldSettings.ini`, so edits in the settings editor appear to do nothing. If the Palworld page warns you about it, use **Set WorldOption.sav aside**, then restart. Take a [backup](/lumi-panel/management/backups) first.
+
+<Note>
+  We've seen this behavior reported by server owners and handle it with a warning in the panel. Treat it as the first thing to check when a setting won't stick.
+</Note>
