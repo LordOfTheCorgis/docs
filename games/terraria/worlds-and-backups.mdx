@@ -1,0 +1,37 @@
+---
+title: "Worlds and backups"
+description: "Where your Terraria world lives, how to back it up, and how to start fresh."
+---
+
+Your world is one file, `world.wld`, in the root of your server files. Everything players built is in it.
+
+## Back up your world
+
+Use [Backups](/lumi-panel/management/backups) in Lumi-Panel before anything risky: a TShock update, a new plugin, or a big event.
+
+TShock also saves its own copies on a timer. Defaults are a backup every 10 minutes, kept for 240 minutes, in `tshock/backups`. Those are a safety net for short rollbacks. They live on the same disk as the world, so they don't replace a panel backup.
+
+<Warning>
+  Download a panel backup before you delete or replace a world. TShock's own backups roll off after a few hours.
+</Warning>
+
+## Restore a world
+
+1. Stop the server.
+2. Restore a panel backup from the Backups page, or copy a file out of `tshock/backups` over `world.wld` in [Files](/lumi-panel/management/files).
+3. Start the server.
+
+## Start a fresh world
+
+1. Stop the server.
+2. Download a backup of the old world if you might want it again.
+3. Delete `world.wld` in Files.
+4. Start the server. It generates a new world on boot, using the size and difficulty from your [startup settings](/lumi-panel/configuration/startup).
+
+<Note>
+  A new world doesn't reset your TShock accounts, groups, or bans. Those live in `tshock/tshock.sqlite`, separate from the world.
+</Note>
+
+## Bring a world from single player
+
+Upload your `.wld` file to the server files and set the **World name** startup variable to match the file name without `.wld`. Restart. Players join the same world you built offline.
