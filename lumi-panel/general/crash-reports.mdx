@@ -1,0 +1,57 @@
+---
+title: "Crash reports"
+description: "See why your server stopped, in plain English, and what to do about it."
+---
+
+When a server crashes, Lumi-Panel records it, works out the cause, and tells you what to try. You see it in two places: the crash card on the [Console](/lumi-panel/general/console) and the **Crash Reports** page under **Console** in the sidebar.
+
+## The crash card
+
+If your server goes from running to offline while the Console is open, a card appears with:
+
+- **A short title** saying what went wrong, such as a Minecraft EULA that hasn't been accepted or a server that needs a newer Java or .NET.
+- **An explanation** in plain English.
+- **Steps** to fix it, in order.
+- **The console line** that triggered the match, so you can check it against your own log.
+
+A normal **Stop** never shows a card. If Lumi-Panel can't match your crash to a known problem, the card says so and gives you a short verdict plus a way to ask for help.
+
+<Note>
+  The card only appears for crashes that happen while the page is open. For anything earlier, open **Crash Reports**.
+</Note>
+
+## Common problems it explains
+
+<AccordionGroup>
+  <Accordion title="Minecraft EULA not accepted">
+    Open **Files**, edit `eula.txt`, change `eula=false` to `eula=true`, save, and start the server again.
+  </Accordion>
+
+  <Accordion title="Wrong Java version">
+    Open [Startup](/lumi-panel/configuration/startup) and pick a newer Docker image. Minecraft 1.20.5 and newer needs Java 21, 1.18 to 1.20.4 needs Java 17, and 1.17 needs Java 16.
+  </Accordion>
+
+  <Accordion title="Needs a newer .NET (Terraria and other .NET servers)">
+    The server software is newer than the .NET in its Docker image, and it stops with `You must install or update .NET`. Open [Startup](/lumi-panel/configuration/startup), pick the newest **Dotnet** image in the **Docker Image** list, and start again. If the list only shows one choice, [open a ticket](https://billing.lumixsolutions.org/submitticket.php).
+  </Accordion>
+
+  <Accordion title="Port already in use">
+    Stop the server fully and start it once. Then check in [Network](/lumi-panel/management/network) that your primary allocation matches the port in your config.
+  </Accordion>
+
+  <Accordion title="Discord bot token rejected, or intents missing">
+    Reset the token in the Discord Developer Portal and paste the new one into the bot's token variable on [Startup](/lumi-panel/configuration/startup), or switch on the privileged intents your bot uses.
+  </Accordion>
+
+  <Accordion title="Client-only mod on a Minecraft server">
+    Remove shader, minimap, and HUD mods from the server's `mods` folder. Players keep them on their own computers.
+  </Accordion>
+</AccordionGroup>
+
+## The Crash Reports page
+
+**Crash Reports** lists every crash recorded for your server, newest first, with the cause, the explanation, and the log the server died on. Each report has a **Send this crash to support** button that attaches that exact report. See [Get help with this](/lumi-panel/general/get-help).
+
+## Get an email when it crashes
+
+Open [Settings](/lumi-panel/general/settings), find **Crash Settings**, and tick **Email me when this server crashes**. Repeated crashes within 15 minutes send one email, and every crash still shows up on the Crash Reports page.
