@@ -1,0 +1,45 @@
+---
+title: "Config editor"
+description: "Edit your FiveM server.cfg from a form, with checks that catch mistakes before you restart."
+---
+
+FiveM servers get a **Config** page under **FiveM** in the sidebar, next to **Artifacts**. It reads your config file, lets you change the common settings and your resource list from a form, and checks the result for mistakes that usually end in a support ticket.
+
+For the full list of options and what each one means, see [Server configuration](/games/fivem/server-cfg).
+
+## Pick your config file
+
+Choose which `.cfg` file is your server config. The default is `/server.cfg`, and if you use txAdmin you can pick the one under `/txData/`.
+
+## What you can edit
+
+- **Settings** - hostname, project name and description, tags, language, slots, OneSync, game build, ScriptHook, endpoint privacy, and endpoints.
+- **Other convars** - edit the `set`, `setr`, and `sets` lines already in your file, or add new ones.
+- **Resources** - reorder your `ensure` list, turn resources off and on, add them, or remove them.
+
+Secrets such as license keys and database passwords are masked and saved back untouched. Anything the form doesn't understand - custom commands, `exec` lines, `add_ace` rules - stays in your file exactly as written.
+
+Turning a resource off puts a `#` in front of its line, and turning it on takes it off again, so nothing is lost.
+
+## Before every save
+
+Lumi-Panel takes a [backup](/lumi-panel/management/backups) before every save, and you can go back to it with one click.
+
+## Pre-flight checks
+
+Run **Pre-flight checks** after saving. It reads your saved file and flags problems such as:
+
+- A missing or badly formatted license key (keys start with `cfxk_`)
+- A secret written with `setr` or `sets`, which sends it to every player
+- More than 48 slots without OneSync, or slots your key may not allow
+- `ensure oxmysql` placed after a framework, or a `mysql_connection_string` that comes after your first `ensure`
+- A database password with characters that break connection strings
+- An endpoint port that isn't one of your server's allocations, or TCP and UDP on different ports
+- A setting that appears twice (the last one wins)
+- A server artifact that is out of support, or close to it
+
+Errors need fixing before you start. Warnings and info items are worth reading but won't stop the server.
+
+## Artifact support banner
+
+The **Artifacts** page shows a banner when your installed server build is out of support or close to it, so you can upgrade before it causes problems.
