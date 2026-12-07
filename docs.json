@@ -72,19 +72,36 @@
       {
         "group": "Terraria",
         "pages": [
-          "games/terraria/overview"
+          "games/terraria/overview",
+          "games/terraria/setup",
+          "games/terraria/server-config",
+          "games/terraria/admin-and-permissions",
+          "games/terraria/plugins",
+          "games/terraria/worlds-and-backups",
+          "games/terraria/troubleshooting"
         ]
       },
       {
         "group": "Minecraft",
         "pages": [
-          "games/minecraft/overview"
+          "games/minecraft/overview",
+          "games/minecraft/setup",
+          "games/minecraft/software-and-mods",
+          "games/minecraft/worlds",
+          "games/minecraft/performance",
+          "games/minecraft/server-properties",
+          "games/minecraft/troubleshooting"
         ]
       },
       {
         "group": "Palworld",
         "pages": [
-          "games/palworld/overview"
+          "games/palworld/overview",
+          "games/palworld/setup",
+          "games/palworld/game-settings",
+          "games/palworld/players-and-admin",
+          "games/palworld/performance",
+          "games/palworld/troubleshooting"
         ]
       }
     ]
