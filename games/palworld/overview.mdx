@@ -1,49 +1,33 @@
 ---
 title: "Palworld"
-description: "Manage players, game settings, and safe restarts for your Palworld server."
+description: "Run a Palworld dedicated server on Lumi-Panel: set it up, tune game settings, manage players, and restart safely."
 ---
 
-Palworld servers get a **Palworld** page under **Configuration** in the sidebar.
+Palworld servers get a **Palworld** page under **Configuration** in the sidebar. It holds the player list, the game settings editor, and Safe restart. The guides below cover each part.
 
-## Players
+<CardGroup cols={2}>
+  <Card title="Setup" icon="play" href="/games/palworld/setup">
+    Name your server, set passwords, and join.
+  </Card>
+  <Card title="Game settings" icon="sliders" href="/games/palworld/game-settings">
+    The settings editor, presets, and what to avoid.
+  </Card>
+  <Card title="Players and admin" icon="users" href="/games/palworld/players-and-admin">
+    Kick, ban, message, and save from the panel.
+  </Card>
+  <Card title="Performance and restarts" icon="gauge-high" href="/games/palworld/performance">
+    Safe restart, memory, and stopping without losing progress.
+  </Card>
+  <Card title="Troubleshooting" icon="wrench" href="/games/palworld/troubleshooting">
+    Settings that won't stick, joining problems, and crashes.
+  </Card>
+</CardGroup>
 
-Needs the **Players** permission to view and act, and **Console** access to save.
+## At a glance
 
-- See who's online.
-- **Kick** or **ban** a player.
-- **Message everyone** on the server.
-- **Save now** to write the world to disk.
-
-Every kick, ban, message, and save is recorded in [Activity](/lumi-panel/general/activity). The list refreshes about every 15 seconds, and the commands behind it show in your console log.
-
-## Safe restart
-
-Palworld servers use more memory the longer they run, so a regular restart keeps them healthy. **Safe restart** creates a normal [schedule](/lumi-panel/configuration/schedules) called **Lumi safe restart** for you:
-
-1. Warn players that a restart is coming in 5 minutes.
-2. Warn again at 1 minute.
-3. Save the world.
-4. Restart.
-
-Choose how often it runs: every 2, 3, 4, 6, 8, or 12 hours, or daily at an hour you pick. Because it's an ordinary schedule, you can edit or delete it on the Schedules page.
-
-## Game settings
-
-Edit about 30 server settings from a form. Pick a preset - **Default**, **Casual**, **Boosted**, **Hardcore**, or **PvP** - to fill the form, review it, then save.
-
-- Stop your server before saving. Palworld can overwrite the file while it runs.
-- Lumi-Panel saves a copy of your old settings first, and **Go back to the previous version** restores it.
-- Server name, passwords, player limit, and platform come from [Startup](/lumi-panel/configuration/startup), so they aren't editable here.
-- Settings that your server's file doesn't already have are skipped and listed, never made up.
-
-## Stopping safely
-
-On Palworld, the console's stop controls save your world first instead of killing the server.
-
-## High memory
-
-If a Palworld server keeps filling its RAM, Lumi-Panel suggests restarting on a schedule before it suggests a bigger plan. If memory pressure continues after you've set up a restart schedule, the normal upgrade suggestion appears.
-
-## Setup wizard
-
-New servers can use the [Setup wizard](/lumi-panel/configuration/setup) to set the server name, description, slots, passwords, and platform.
+| Question | Answer |
+| --- | --- |
+| Where do I change the server name and passwords? | [Startup](/lumi-panel/configuration/startup), or the [Setup wizard](/lumi-panel/configuration/setup) on a new server. |
+| Where do I change gameplay settings? | The settings editor on the Palworld page. |
+| Where is the settings file? | `Pal/Saved/Config/LinuxServer/PalWorldSettings.ini`. |
+| Who can join? | Crossplay platform is set on Startup. Steam, Xbox, PS5, and Mac are the choices. |
