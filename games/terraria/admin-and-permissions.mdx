@@ -1,0 +1,76 @@
+---
+title: "Admin and permissions"
+description: "Create accounts, give staff limited powers, ban troublemakers, and protect areas of your world."
+---
+
+TShock runs its own accounts and permissions, separate from your Lumi-Panel [Users](/lumi-panel/configuration/users). Panel users control the server itself. TShock accounts control what players can do in the game.
+
+<Note>
+  Type TShock commands in the in-game chat. You can also type them in the **Console** input on the Lumi-Panel Console page. If a command's options differ from what's shown here, run `/help <command>` in game for the version your server runs.
+</Note>
+
+## Where everything is stored
+
+Accounts, groups, regions, and bans live in `tshock/tshock.sqlite`. If you lose that file you have to run first-time setup again, so keep it in your [backups](/games/terraria/worlds-and-backups).
+
+## Accounts and signing in
+
+Players don't get an account automatically. You create one for each admin:
+
+```text
+/user add <name> <password> <group>
+```
+
+The player signs in once per visit:
+
+```text
+/login <name> <password>
+```
+
+Your own `owner` account comes from the [setup guide](/games/terraria/setup).
+
+## Give staff only what they need
+
+Put everyday admins in a limited group instead of `owner`. Creating a group and adding permissions looks like this:
+
+```text
+/group add moderator
+/group addperm moderator tshock.admin.kick,tshock.admin.ban
+/user group <name> moderator
+```
+
+Permissions are comma-separated with no spaces. Add only the ones a person needs, and add more later.
+
+<Warning>
+  The `owner` group can do everything, including changing other admins. Keep it to yourself and people you'd hand the server keys to.
+</Warning>
+
+## Kicks and bans
+
+```text
+/kick <player> <reason>
+/ban add <player> <reason>
+```
+
+Bans are stored in `tshock/tshock.sqlite`, so they survive restarts.
+
+## Protect your spawn with regions
+
+A region is an area you pick and protect so only chosen players can build there.
+
+1. Stand at one corner and set the first point with `/region set 1`.
+2. Move to the opposite corner and run `/region set 2`.
+3. Name the area with `/region define <name>`.
+4. Let a trusted player build in it with `/region allow <player> <name>`.
+
+Regions are separate from the spawn protection setting on the [Config](/lumi-panel/configuration/game-config) page, which protects the area right around spawn for everyone.
+
+## Control who can join
+
+- **Join password** - set on [Config](/lumi-panel/configuration/game-config).
+- **Whitelist** - turn it on in Config and list allowed IP addresses in `tshock/whitelist.txt`, one per line.
+- **Login attempts** - Config also sets how many wrong logins get a player kicked.
+
+## Message of the day and rules
+
+Edit `tshock/motd.txt` and `tshock/rules.txt` in [Files](/lumi-panel/management/files).
