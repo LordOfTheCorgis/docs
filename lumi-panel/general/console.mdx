@@ -1,6 +1,6 @@
 ---
 title: "Console"
-description: "Live server console with power controls and real-time resource usage."
+description: "Live server console with power controls, crash explanations, and real-time resource usage."
 ---
 
 The **Console** is the landing page for any server in Lumi-Panel. It's where you start, stop, and watch your server in real time.
@@ -22,9 +22,39 @@ Four actions live above the console window:
 
 The console window streams `stdout` and `stderr` from your server process in real time. You can type commands directly into the input bar at the bottom - they're sent straight to the running process.
 
+### Errors & warnings
+
+Flip the **Errors & warnings** switch above the console to show only errors, warnings, and stack traces. It applies to new lines from that point on, and the console remembers your choice for each server. Switch it off to see everything again.
+
 ## Resource usage
 
-The right-hand panel shows live **CPU**, **Memory**, **Disk**, **Network**, and **Uptime** counters, pulled directly from the Wings daemon on the node. These are your dedicated allocations - not shared, not burstable lies.
+The right-hand panel shows live **CPU**, **Memory**, **Disk**, **Network**, and **Uptime** counters, pulled directly from the Wings daemon on the node. These are your dedicated allocations - not shared, not burstable lies. For the same numbers over time, open [History](/lumi-panel/general/history).
+
+## Cards that appear on the console
+
+Depending on your server and role, a card can show up above the console.
+
+<AccordionGroup>
+  <Accordion title="Crash card">
+    When your server stops on its own while you have the page open, a card explains why in plain English, lists the steps to fix it, and shows the console line it matched. See [Crash reports](/lumi-panel/general/crash-reports).
+  </Accordion>
+
+  <Accordion title="Getting started (owners)">
+    A short checklist and your join address, so you can see what's left to do on a new server. It's for the server owner only.
+  </Accordion>
+
+  <Accordion title="Upgrade suggestion (owners)">
+    If your server keeps running out of RAM or CPU, the owner sees a card suggesting the next plan up, with a link to the upgrade page. Dismissing it hides it for 14 days.
+  </Accordion>
+
+  <Accordion title="Payment banner (owners)">
+    If an invoice for this server is unpaid, a banner shows with a pay link. It turns red once the invoice is overdue. See [Billing](/lumi-panel/configuration/billing).
+  </Accordion>
+</AccordionGroup>
+
+## Get help with this
+
+Press **Get help with this** to send your problem to support with the right details attached. See [Get help with this](/lumi-panel/general/get-help).
 
 <Tip>
   If CPU or memory is consistently pegged, [open a ticket](https://billing.lumixsolutions.org/submitticket.php). We'll help you size up rather than let your server thrash.
