@@ -1,0 +1,58 @@
+---
+title: "Server settings"
+description: "Change your Terraria server's name, slots, PvP, whitelist, passwords, and saving from a form."
+---
+
+Open **Config** under **Configuration** in the sidebar. It edits `tshock/config.json` for you and leaves everything else in the file alone. See [Config](/lumi-panel/configuration/game-config) for how the editor works.
+
+Most settings only apply after a restart, so save and then press **Restart** on the [Console](/lumi-panel/general/console).
+
+## Server
+
+| Setting | What it does |
+| --- | --- |
+| **Server name** | The name shown to players. |
+| **Max players** | The most players TShock allows at once, from 1 to 255. |
+| **Reserved slots** | Slots held back for players with the reserved-slot permission, from 0 to 255. |
+| **PvP** | **Players choose**, **Always on**, or **Off**. |
+| **Hardcore characters only** | Only hardcore characters can join. |
+| **Mediumcore characters only** | Only mediumcore characters can join. |
+| **Disable building** | Stops everyone without the right permission from building. |
+| **Spawn protection** | Protects the area around spawn from building and digging. |
+| **Spawn protection radius** | How far that protection reaches, from 0 to 1000. |
+
+<Note>
+  Your server also has a **Max players** value on [Startup](/lumi-panel/configuration/startup). It's set when your server is created and shown as read only. If you need more slots than you can use, [open a ticket](https://billing.lumixsolutions.org/submitticket.php).
+</Note>
+
+## Access
+
+| Setting | What it does |
+| --- | --- |
+| **Join password** | Players must enter it to join. Leave it empty and anyone can join. |
+| **Whitelist** | Only the IP addresses in `tshock/whitelist.txt` can join. |
+| **Login attempts before kick** | How many wrong logins a player gets, from 1 to 100. |
+| **REST API** | Turns on TShock's REST API for tools that talk to your server. Leave it off unless you need it. |
+
+<Warning>
+  A whitelist uses IP addresses, so players on changing IPs can lock themselves out. A join password is usually easier to manage.
+</Warning>
+
+## Saving
+
+| Setting | What it does |
+| --- | --- |
+| **Autosave** | Saves your world automatically. |
+| **Announce saves in chat** | Tells players when a save happens. |
+| **Backup every (minutes, 0 is off)** | How often TShock makes its own world backup. |
+| **Keep backups (minutes)** | How long TShock keeps its own backups. |
+
+TShock's backups are separate from the panel's. For a copy you can download or restore with one click, use [Backups](/lumi-panel/management/backups). See [Worlds and backups](/games/terraria/worlds-and-backups).
+
+## Message of the day and rules
+
+Edit `tshock/motd.txt` and `tshock/rules.txt` in [Files](/lumi-panel/management/files). Players see the message of the day when they join.
+
+## Safety backups
+
+When you save on the Config page, Lumi-Panel takes a [safety backup](/lumi-panel/management/backups#automatic-safety-backups) first, if your plan has a free slot.
