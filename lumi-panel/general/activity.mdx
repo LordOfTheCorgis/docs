@@ -3,6 +3,10 @@ title: "Activity"
 description: "Audit log of every action taken on your server."
 ---
 
+<Note>
+  **Activity** sits under **Access** in the sidebar, next to [Users](/lumi-panel/configuration/users).
+</Note>
+
 The **Activity** tab is your server's audit log. Every meaningful action - by you, a subuser, or the system - is recorded here with a timestamp and the IP it came from.
 
 ## What gets logged
@@ -15,6 +19,9 @@ The **Activity** tab is your server's audit log. Every meaningful action - by yo
 - Subuser invites, permission changes, and removals
 - Schedule creation and execution
 - Startup variable changes
+- Runtime changes, such as switching an application server from Node.js to Python
+- Recycle Bin restores and permanent deletes
+- Config saves and subuser role changes (including which role template was used)
 - Reinstalls
 
 ## Why it matters
