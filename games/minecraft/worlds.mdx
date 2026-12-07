@@ -1,0 +1,27 @@
+---
+title: "Worlds"
+description: "Switch, rename, download, and upload Minecraft worlds."
+---
+
+The **Worlds** tab on the Minecraft page lists the worlds in your server's folder, marks the one that's selected, and shows what you can do with each.
+
+- **Switch** to another world, **rename** or **download** one, or **upload** a ZIP that contains `level.dat`. Uploading never replaces another world.
+- Nether and End folders move with their world.
+- Your server has to be stopped. An optional backup runs first, and a switch only happens once it finishes.
+- The selected world can't be renamed. Switch to another world first.
+
+<Tip>
+  Very large worlds are easier to move over SFTP into a new folder at the top level, then select them here.
+</Tip>
+
+## How it connects to server.properties
+
+The selected world is the folder named by `level-name` in [server.properties](/games/minecraft/server-properties). Switching worlds here updates it for you. If you edit `level-name` by hand, make sure a folder with that name exists, or the server generates a brand new world.
+
+## Use a new seed
+
+To start a fresh world with a specific seed, switch to or create an empty name, set `level-seed` in server.properties, and start the server. An existing world keeps its original terrain no matter what seed you set later.
+
+## Back up first
+
+Worlds are the one thing you can't regenerate. Take a [backup](/lumi-panel/management/backups) before switching, upgrading versions, or installing mods.
