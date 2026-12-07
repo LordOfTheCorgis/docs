@@ -1,9 +1,9 @@
 ---
 title: "Settings"
-description: "Rename your server, view connection details, and reinstall when needed."
+description: "Rename your server, set its timezone, get crash emails, view connection details, and reinstall when needed."
 ---
 
-The **Settings** tab is the catch-all for server identity and lifecycle actions.
+The **Settings** group in the sidebar holds **General**, [Startup](/lumi-panel/configuration/startup), [Notifications](/lumi-panel/general/notifications), and [Setup](/lumi-panel/configuration/setup). **General** is the catch-all for server identity and lifecycle actions.
 
 ## Server details
 
@@ -13,12 +13,24 @@ The **Settings** tab is the catch-all for server identity and lifecycle actions.
 
 ## SFTP details
 
-Use these credentials with any SFTP client (FileZilla, WinSCP, Cyberduck, the `sftp` CLI) to manage files outside the browser.
+Use these credentials with any SFTP client (FileZilla, WinSCP, Cyberduck, the `sftp` CLI) to manage files outside the browser. Press **Launch SFTP** to open your SFTP client with the connection already filled in, or copy the details by hand:
 
 - **Host** - the node's hostname.
 - **Port** - SFTP port (not the same as your game port).
 - **Username** - `your-username.server-id`.
 - **Password** - your Lumi-Panel account password.
+
+## Timezone
+
+Pick the timezone your server's files and logs use. The default is **UTC**. It takes effect the next time the server starts.
+
+## Crash settings
+
+Tick **Email me when this server crashes** to get an email for each new crash. Repeated crashes within 15 minutes send one email. Every crash is also listed on [Crash Reports](/lumi-panel/general/crash-reports).
+
+## Copy debug info
+
+**Copy debug info** copies your node, Docker image, and limits to your clipboard so you can paste them into a ticket. It leaves out your startup command because that can hold secrets. To send logs and a crash report too, use [Get help with this](/lumi-panel/general/get-help).
 
 ## Reinstall server
 
