@@ -1,0 +1,32 @@
+---
+title: "Performance"
+description: "Startup flags, RAM, and settings that keep a Minecraft server from lagging."
+---
+
+## Startup flags
+
+The **Startup flags** tab on the Minecraft page has two presets: **Default** (your server's own startup command) and **Aikar's flags**, which are tuned for Paper. Pick one, check the **Preview**, and press **Apply**.
+
+Lumi-Panel warns you if your heap would use all of your plan's RAM, which can make the server slower or crash it, and recommends a heap size that leaves headroom. Applying needs the **Startup** permission, takes a safety backup, and takes effect on the next start. **Revert** restores your previous line, unless someone has edited the startup command since.
+
+<Tip>
+  Switching Java versions? See [Startup](/lumi-panel/configuration/startup) for the Docker image setting.
+</Tip>
+
+## The settings that matter most
+
+Lag on a Minecraft server usually comes from how much the server simulates, not from the flags. Two settings in [server.properties](/games/minecraft/server-properties) do the most:
+
+- **view-distance** - how many chunks around each player the server sends. Lowering it is the quickest win.
+- **simulation-distance** - how far around each player mobs and redstone keep running. Lower it before touching view-distance.
+
+## Other common causes
+
+- **Too many entities.** Big animal farms and item piles cost more than most builds.
+- **Too many plugins or mods.** Remove what you don't use.
+- **Old, huge worlds.** Pre-generating and trimming unused areas helps, but back up first.
+- **Not enough RAM.** If the console shows long pauses, check memory use on the Console page.
+
+## Restart on a schedule
+
+A nightly restart clears memory that builds up over a long uptime. Set it up in [Schedules](/lumi-panel/configuration/schedules).
