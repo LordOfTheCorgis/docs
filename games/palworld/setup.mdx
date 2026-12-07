@@ -1,0 +1,31 @@
+---
+title: "Setup"
+description: "Start your Palworld server for the first time, set its name and passwords, and join."
+---
+
+## Use the Setup wizard on a new server
+
+New servers can use the [Setup wizard](/lumi-panel/configuration/setup) to set the server name, description, slots, passwords, and platform before the first start.
+
+<Steps>
+  <Step title="Pick a name and description">
+    Names and descriptions can't contain `"`, `\`, `$`, or a backtick. Lumi-Panel rejects them because they can break the server's startup line.
+  </Step>
+  <Step title="Set passwords">
+    The **server password** is what players type to join. The **admin password** unlocks admin commands in game. Use a different value for each, and don't share the admin one.
+  </Step>
+  <Step title="Choose a platform">
+    Pick the crossplay platforms you want: Steam, Xbox, PS5, or Mac.
+  </Step>
+  <Step title="Start the server">
+    The first start creates the config folder and the world, which takes a few minutes. Wait for the console to settle before you join.
+  </Step>
+</Steps>
+
+## Change these later
+
+Server name, passwords, player limit, and platform live on [Startup](/lumi-panel/configuration/startup), not in the game settings editor. Change them there and restart.
+
+## Settings files appear after the first start
+
+The settings file `Pal/Saved/Config/LinuxServer/PalWorldSettings.ini` doesn't exist until the server has started once. If the [settings editor](/games/palworld/game-settings) says there's nothing to edit, start the server, let it finish loading, stop it, and come back.
