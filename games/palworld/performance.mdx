@@ -1,0 +1,37 @@
+---
+title: "Performance and restarts"
+description: "Safe restart, memory growth, and stopping a Palworld server without losing progress."
+---
+
+## Safe restart
+
+Palworld servers use more memory the longer they run, so a regular restart keeps them healthy. **Safe restart** creates a normal [schedule](/lumi-panel/configuration/schedules) called **Lumi safe restart** for you:
+
+1. Warn players that a restart is coming in 5 minutes.
+2. Warn again at 1 minute.
+3. Save the world.
+4. Restart.
+
+Choose how often it runs: every 2, 3, 4, 6, 8, or 12 hours, or daily at an hour you pick. Because it's an ordinary schedule, you can edit or delete it on the Schedules page.
+
+## Stopping safely
+
+When you press **Kill** on a Palworld server, Lumi-Panel asks what you want to do:
+
+- **Save, then stop** saves the world first, then stops the server.
+- **Kill anyway** stops it immediately, without saving.
+- **Cancel** leaves the server running.
+
+<Warning>
+  **Kill anyway** can lose everything since the last save. Use it only when the server is frozen.
+</Warning>
+
+## High memory
+
+If a Palworld server keeps filling its RAM, Lumi-Panel suggests restarting on a schedule before it suggests a bigger plan. If memory pressure continues after you've set up a restart schedule, the normal upgrade suggestion appears.
+
+Also look at the [game settings that cost performance](/games/palworld/game-settings#settings-that-cost-performance).
+
+## Upgrading your plan
+
+Lumi-Panel asks you to restart first before it offers a plan upgrade, because a restart often fixes the memory growth for free.
