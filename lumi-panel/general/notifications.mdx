@@ -1,0 +1,22 @@
+---
+title: "Notifications"
+description: "Send server events to a Discord channel with a webhook."
+---
+
+**Notifications** is under **Settings** in the sidebar. Use it to post your server's events into a Discord channel you pick.
+
+## Connect a Discord webhook
+
+1. In Discord, open your channel's settings, then **Integrations**, then **Webhooks**, and create a webhook. Copy its URL.
+2. In Lumi-Panel, open **Notifications** and paste the URL into **Discord webhook**.
+3. Save your changes first, then send a test to confirm the message arrives.
+
+**Delivery history** shows what Lumi-Panel tried to send and whether Discord accepted it. Failed sends are retried automatically.
+
+## Remove a webhook
+
+Press the remove button and confirm **Remove webhook?**. Lumi-Panel stops posting right away.
+
+<Tip>
+  Create the webhook in a private staff channel. Anyone who sees the URL can post to that channel, so don't share it.
+</Tip>
