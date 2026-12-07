@@ -1,0 +1,36 @@
+---
+title: "Troubleshooting"
+description: "Fixes for the Minecraft problems we see most: EULA, Java version, mods, and lag."
+---
+
+## The server stops right after starting
+
+Open `eula.txt` in [Files](/lumi-panel/management/files). If it says `eula=false`, change it to `eula=true` and start again. See [Setup](/games/minecraft/setup).
+
+## Unsupported class file or Java version errors
+
+Messages like `UnsupportedClassVersionError` mean the Docker image has an older Java than your Minecraft version needs. Open [Startup](/lumi-panel/configuration/startup) and pick a newer Java image: 1.17 needs Java 16, 1.18 to 1.20.4 needs Java 17, and 1.20.5 and newer needs Java 21.
+
+## Players can't join after installing mods
+
+- Every player needs the same mods and versions for mods that add content.
+- Make sure the game version matches the server.
+- Remove client-only mods such as shaders and minimaps from the server's mods folder. See [Software and mods](/games/minecraft/software-and-mods).
+
+## The server crashes on startup after a mod change
+
+Stop the server, remove the last mod you added from the mods folder in Files, and start again. If you installed through the Minecraft page, replaced jars are kept in `/.lumi-installs/<id>/previous`. Check [Crash reports](/lumi-panel/general/crash-reports) for the reason.
+
+## The server is out of memory or lagging
+
+See [Performance](/games/minecraft/performance). Lower `view-distance` and `simulation-distance` first, and check that your heap size leaves room under your plan's RAM.
+
+## A new world appeared
+
+The server found no folder matching `level-name`, so it made a new one. Fix `level-name` to match your real world, or use the [Worlds](/games/minecraft/worlds) tab to select it.
+
+## Port already in use
+
+Don't change `server-port` in server.properties. If you did, set it back to the value your server page shows.
+
+Still stuck? [Contact support](/lumi-panel/general/get-help) with the Console log.
