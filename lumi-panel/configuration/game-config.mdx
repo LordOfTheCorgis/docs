@@ -1,0 +1,32 @@
+---
+title: "Config"
+description: "Edit your server's settings from a form instead of a text file."
+---
+
+**Config** is under **Configuration** in the sidebar. It gives you a form for the settings file of the game you're running, so you don't have to hand-edit JSON or INI.
+
+<Note>
+  Config shows for **Terraria (TShock)**, **Arma Reforger**, **ARK: Survival Evolved**, **Factorio**, and **Hytale**. FiveM has its own [Config editor](/games/fivem/config-editor), and Palworld has [Game settings](/games/palworld/overview).
+</Note>
+
+## What you can edit
+
+| Game | File | Fields |
+| --- | --- | --- |
+| **Terraria (TShock)** | `/tshock/config.json` | Server name, player slots, PvP mode, whitelist, backups |
+| **Arma Reforger** | `/config.json` | Scenario, mod list, passwords, BattlEye |
+| **ARK** | `GameUserSettings.ini` and `Game.ini` | Rates, passwords, active mods, breeding multipliers |
+| **Factorio** | `/data/server-settings.json` | Name, tags, admins, passwords, autosave, `allow_commands` |
+| **Hytale** | `/config.json` | Early access, so some fields may show **Not set** |
+
+## What it won't touch
+
+Config only changes the fields you edit. Everything else in the file - other settings, comments, and the way it's laid out - stays exactly as it was. If you save without changing anything, nothing is written.
+
+## Before every save
+
+Lumi-Panel takes a [safety backup](/lumi-panel/management/backups#automatic-safety-backups) before it saves a change. If that backup can't be made, you're asked whether to continue without one.
+
+<Tip>
+  Most games only read their settings when they start. Save, then **Restart** from the [Console](/lumi-panel/general/console).
+</Tip>
