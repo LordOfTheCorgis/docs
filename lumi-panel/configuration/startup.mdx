@@ -1,7 +1,11 @@
 ---
 title: "Startup"
-description: "Control the startup command, environment variables, and Docker image."
+description: "Control the startup command, environment variables, Docker image, and runtime."
 ---
+
+<Note>
+  **Startup** is under **Settings** in the sidebar.
+</Note>
 
 The **Startup** tab controls how your server boots. It exposes the variables and command defined by the egg your server was created from.
 
@@ -31,14 +35,34 @@ Common examples:
 - **Python app** - `PY_FILE`, `PYTHON_VERSION`, `REQUIREMENTS_FILE`
 - **TeamSpeak** - `TS_VERSION`, `LICENSE_ACCEPTED`
 
+## Hidden variables
+
+Variables that hold secrets - your FiveM license key, a Discord bot token, and similar - are write-only. The Startup tab shows them as hidden with a **type to replace** prompt, and the value is left out of the startup command shown on screen and out of the [Activity](/lumi-panel/general/activity) log. To change one, type the new value over it.
+
+## Runtime (application hosting)
+
+Application hosting servers have a **Runtime** card at the top of Startup. It lists every language runtime you can use, such as Node.js, Python, and Go, with the current one marked.
+
+1. **Stop** your server first. The card won't change a running server.
+2. Pick another runtime and press **Change runtime**, then confirm.
+3. Start the server. It now runs that language.
+
+Your files, port, limits, and every variable you've set stay as they were, and each runtime remembers its own variables, so switching back later finds them untouched. Changing runtime doesn't reinstall anything. Game servers don't have this card.
+
 ## Docker image
 
 A dropdown of approved container images for this egg. Switching images is useful when:
 
-- A game ships a new version that needs a newer runtime.
+- A game ships a new version that needs a newer runtime. For example, current **TShock** (Terraria) needs .NET 9, so pick **Dotnet 9** or newer if a Terraria server stops with `You must install or update .NET`.
 - You want to test against a different Node.js or Java version.
 
+If the dropdown only has one image, there's nothing else approved for your game yet - [open a ticket](https://billing.lumixsolutions.org/submitticket.php).
+
 Changes take effect on the **next start** - not immediately. Restart the server to apply.
+
+<Note>
+  Minecraft servers get startup flag presets, such as Aikar's flags, on the [Minecraft](/games/minecraft/overview) page instead of editing the command here.
+</Note>
 
 <Warning>
   Changing variables and Docker images can break your server if you pick incompatible combinations (e.g. Java 8 image for a Minecraft 1.20 jar). Test changes with a backup in hand.
