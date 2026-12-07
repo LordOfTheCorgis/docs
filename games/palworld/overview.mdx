@@ -1,0 +1,49 @@
+---
+title: "Palworld"
+description: "Manage players, game settings, and safe restarts for your Palworld server."
+---
+
+Palworld servers get a **Palworld** page under **Configuration** in the sidebar.
+
+## Players
+
+Needs the **Players** permission to view and act, and **Console** access to save.
+
+- See who's online.
+- **Kick** or **ban** a player.
+- **Message everyone** on the server.
+- **Save now** to write the world to disk.
+
+Every kick, ban, message, and save is recorded in [Activity](/lumi-panel/general/activity). The list refreshes about every 15 seconds, and the commands behind it show in your console log.
+
+## Safe restart
+
+Palworld servers use more memory the longer they run, so a regular restart keeps them healthy. **Safe restart** creates a normal [schedule](/lumi-panel/configuration/schedules) called **Lumi safe restart** for you:
+
+1. Warn players that a restart is coming in 5 minutes.
+2. Warn again at 1 minute.
+3. Save the world.
+4. Restart.
+
+Choose how often it runs: every 2, 3, 4, 6, 8, or 12 hours, or daily at an hour you pick. Because it's an ordinary schedule, you can edit or delete it on the Schedules page.
+
+## Game settings
+
+Edit about 30 server settings from a form. Pick a preset - **Default**, **Casual**, **Boosted**, **Hardcore**, or **PvP** - to fill the form, review it, then save.
+
+- Stop your server before saving. Palworld can overwrite the file while it runs.
+- Lumi-Panel saves a copy of your old settings first, and **Go back to the previous version** restores it.
+- Server name, passwords, player limit, and platform come from [Startup](/lumi-panel/configuration/startup), so they aren't editable here.
+- Settings that your server's file doesn't already have are skipped and listed, never made up.
+
+## Stopping safely
+
+With a Palworld server, stopping saves your world first, so you don't need **Kill**.
+
+## High memory
+
+If a Palworld server keeps filling its RAM, Lumi-Panel suggests restarting on a schedule before it suggests a bigger plan. If memory pressure continues after you've set up a restart schedule, the normal upgrade suggestion appears.
+
+## Setup wizard
+
+New servers can use the [Setup wizard](/lumi-panel/configuration/setup) to set the server name, description, slots, passwords, and platform.
