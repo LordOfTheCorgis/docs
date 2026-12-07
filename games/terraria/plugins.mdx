@@ -1,0 +1,40 @@
+---
+title: "Plugins"
+description: "Add TShock plugins to your Terraria server and fix the ones that refuse to load."
+---
+
+TShock loads plugins from a `ServerPlugins` folder in your server files. Drop a plugin in, restart, and it runs.
+
+## Install a plugin
+
+<Steps>
+  <Step title="Download the plugin">
+    Get the `.dll` file from the plugin author's page. Pick the release built for your TShock version.
+  </Step>
+  <Step title="Upload it">
+    Open [Files](/lumi-panel/management/files), go to `ServerPlugins`, and upload the `.dll`. If the plugin ships extra `.dll` files it depends on, put those in the same folder.
+  </Step>
+  <Step title="Restart the server">
+    Plugins load at startup. Restart from the Console page and watch the log for the plugin's name.
+  </Step>
+</Steps>
+
+Many plugins write their own settings file into the `tshock` folder the first time they run. Edit those in Files, then restart.
+
+## Remove a plugin
+
+Stop the server, delete the plugin's `.dll` from `ServerPlugins`, and start again. Its settings file in `tshock` can stay if you might reinstall it later.
+
+## A plugin won't load
+
+The usual cause is a version mismatch. Plugins are built against a specific TShock release and a specific .NET version.
+
+- **Wrong TShock version.** TShock 5 runs on .NET 6 and TShock 6 runs on .NET 9. A plugin built for one often fails silently on the other. Check the plugin's page for the TShock version it supports.
+- **Missing dependency.** If the plugin came with more than one `.dll`, every one of them has to sit in `ServerPlugins`.
+- **An update broke it.** After a TShock update, a plugin that worked yesterday can stop loading. Look for a newer release of the plugin first.
+
+<Tip>
+  If a plugin is stuck on an older TShock, ask us to pin your server to that TShock version. New Lumix Terraria servers install a tested TShock release rather than the newest one, so a surprise upstream update can't break a fresh server.
+</Tip>
+
+Still stuck? See [Troubleshooting](/games/terraria/troubleshooting), and read the Console log from startup. Plugin errors show up there.
