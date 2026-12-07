@@ -1,0 +1,40 @@
+---
+title: "Billing"
+description: "See your next charge, pay a late invoice, pause, or cancel a server without leaving the panel."
+---
+
+**Billing** is under **Configuration** in the sidebar and is only for the server owner. Subusers never see it.
+
+## What you see
+
+- Your **next charge** date and amount, billing cycle, and status.
+- The **last day to cancel** if you don't want to be charged for the next renewal.
+- What happens to your files after a cancellation.
+- Pause and cancel options.
+
+## Payment banner
+
+If an invoice is unpaid, a banner with a pay link shows here and on the [Console](/lumi-panel/general/console). It's yellow while the invoice is open and red once it's overdue. If Lumi-Panel can't reach billing at that moment, it shows nothing rather than guess.
+
+## Cancel a server
+
+1. Press **Cancel this server**.
+2. Pick the reason that fits best.
+3. Read the one suggestion that appears for that reason, such as pausing instead, a smaller plan, or talking to a person.
+4. Add a note if you like, choose **end of period** (the default) or **immediately**, and confirm.
+
+Lumi-Panel files your cancellation request with billing in one click, and your reason is saved either way. If it can't file the request for you, it sends you to the cancellation page in the [Billing Portal](https://billing.lumixsolutions.org) to finish.
+
+<Warning>
+  Cancelling immediately ends the service and your files are removed after the retention period shown on the Billing page. Take a [backup](/lumi-panel/management/backups) and download it first.
+</Warning>
+
+## Pause a server
+
+If you won't use a server for a while, you can pause it instead of cancelling. Pausing suspends the server and keeps your files. Stop the server first. Pause is limited to once in a while, not back to back, and it isn't offered on every server. Lumi-Panel opens a ticket so our team adjusts your billing by hand.
+
+If a pause runs out without you resuming it, we remind you a week before and then file an end-of-period cancellation request.
+
+<Note>
+  Billing, pause, and cancel only appear on servers linked to a Lumix Solutions billing service, and your panel email has to match your Billing Portal email.
+</Note>
