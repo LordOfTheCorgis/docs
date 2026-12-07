@@ -27,31 +27,33 @@
         "pages": [
           "lumi-panel/overview",
           {
-            "group": "General",
+            "group": "Server",
             "pages": [
               "lumi-panel/general/console",
-              "lumi-panel/general/settings",
-              "lumi-panel/general/activity"
-            ]
-          },
-          {
-            "group": "Management",
-            "pages": [
+              "lumi-panel/general/crash-reports",
+              "lumi-panel/general/history",
               "lumi-panel/management/files",
-              "lumi-panel/management/databases",
               "lumi-panel/management/backups",
-              "lumi-panel/management/network",
-              "lumi-panel/management/server-importer"
+              "lumi-panel/configuration/schedules",
+              "lumi-panel/management/databases",
+              "lumi-panel/management/subdomains"
             ]
           },
           {
             "group": "Configuration",
             "pages": [
-              "lumi-panel/configuration/schedules",
+              "lumi-panel/management/network",
               "lumi-panel/configuration/users",
-              "lumi-panel/configuration/startup"
+              "lumi-panel/general/activity",
+              "lumi-panel/general/settings",
+              "lumi-panel/configuration/startup",
+              "lumi-panel/general/notifications",
+              "lumi-panel/configuration/setup",
+              "lumi-panel/configuration/billing",
+              "lumi-panel/configuration/game-config"
             ]
-          }
+          },
+          "lumi-panel/general/get-help"
         ]
       },
       {
@@ -60,10 +62,29 @@
           "games/fivem/setup",
           "games/fivem/overview",
           "games/fivem/server-cfg",
+          "games/fivem/config-editor",
           "games/fivem/startup-issues",
           "games/fivem/display-issues",
           "games/fivem/database-setup",
           "games/fivem/txadmin"
+        ]
+      },
+      {
+        "group": "Terraria",
+        "pages": [
+          "games/terraria/overview"
+        ]
+      },
+      {
+        "group": "Minecraft",
+        "pages": [
+          "games/minecraft/overview"
+        ]
+      },
+      {
+        "group": "Palworld",
+        "pages": [
+          "games/palworld/overview"
         ]
       }
     ]
