@@ -1,48 +1,36 @@
 ---
 title: "Minecraft"
-description: "Install server software and mods, manage worlds, and tune startup flags."
+description: "Run a Minecraft Java server on Lumi-Panel: set it up, install software and mods, manage worlds, and keep it fast."
 ---
 
-Minecraft Java servers get their own **Minecraft** page under **Configuration** in the sidebar. It's for the server owner.
+Minecraft Java servers get their own **Minecraft** page under **Configuration** in the sidebar. It's where you install server software and mods, switch worlds, and tune startup flags. The guides below walk through each part.
 
-## Install software and mods
+<CardGroup cols={2}>
+  <Card title="Setup" icon="play" href="/games/minecraft/setup">
+    Accept the EULA, start the server, and join it.
+  </Card>
+  <Card title="Software and mods" icon="puzzle-piece" href="/games/minecraft/software-and-mods">
+    Pick Fabric, Paper, or Vanilla and install mods from Modrinth.
+  </Card>
+  <Card title="Worlds" icon="globe" href="/games/minecraft/worlds">
+    Switch, rename, download, and upload worlds.
+  </Card>
+  <Card title="Performance" icon="gauge-high" href="/games/minecraft/performance">
+    Startup flags, RAM, and keeping lag down.
+  </Card>
+  <Card title="server.properties" icon="sliders" href="/games/minecraft/server-properties">
+    The settings most owners change, and what they do.
+  </Card>
+  <Card title="Troubleshooting" icon="wrench" href="/games/minecraft/troubleshooting">
+    EULA, Java version, and mod problems.
+  </Card>
+</CardGroup>
 
-Choose your server software - **Fabric**, **Paper**, or **Vanilla** - and a game version. For Fabric, you can also browse and install mods from Modrinth that match your game version and work on servers.
+## At a glance
 
-Before anything changes, Lumi-Panel shows a preview with the exact files it will add and any required dependencies. The preview expires after ten minutes. Forge and modpacks aren't included.
-
-- Your server has to be **stopped**, and only one install can run at a time. You can cancel a queued install from the history.
-- Replaced jars are kept in `/.lumi-installs/<id>/previous`, and ordinary failures restore them automatically.
-- Lumi-Panel takes a [safety backup](/lumi-panel/management/backups#automatic-safety-backups) first when your plan has room.
-- Worlds, `eula.txt`, and your other config files are not touched.
-
-<Warning>
-  Mods you uploaded yourself aren't tracked. Check the file manager for duplicates or conflicts before you start.
-</Warning>
-
-## Warnings before you install
-
-The preview checks two common mistakes:
-
-- **Java too old.** It tells you which Java your chosen version needs and which image on [Startup](/lumi-panel/configuration/startup) to pick. Minecraft 1.20.5 and newer needs Java 21, 1.18 to 1.20.4 needs Java 17, and 1.17 needs Java 16. You can install first and switch the image after.
-- **Client-only mods.** It warns you if a mod only works on players' computers, such as shaders and minimaps.
-
-## Worlds
-
-**Worlds** lists the worlds in your server's folder, the one marked as selected, and what you can do with each.
-
-- **Switch** to another world, **rename** or **download** one, or **upload** a ZIP that contains `level.dat`. Uploading never replaces another world.
-- Nether and End folders move with their world.
-- Your server has to be stopped. An optional backup runs first, and a switch only happens once it finishes.
-- The selected world can't be renamed. Switch to another world first.
-- Very large worlds are easier to move over SFTP into a new folder at the top level, then select them here.
-
-## Startup flags
-
-The **Startup flags** tab has two presets: **Default** (your server's own startup command) and **Aikar's flags**, which are tuned for Paper. Pick one, check the **Preview**, and press **Apply**.
-
-Lumi-Panel warns you if your heap would use all of your plan's RAM, which can make the server slower or crash it, and recommends a heap size that leaves headroom. Applying needs the **Startup** permission, takes a safety backup, and takes effect on the next start. **Revert** restores your previous line, unless someone has edited the startup command since.
-
-<Tip>
-  Switching Java versions? See [Startup](/lumi-panel/configuration/startup) for the Docker image setting.
-</Tip>
+| Question | Answer |
+| --- | --- |
+| Which software can I install? | Fabric, Paper, or Vanilla. Forge and modpacks aren't included. |
+| Where do mods come from? | Modrinth, for Fabric servers. |
+| Where are settings stored? | `server.properties` in your server files. |
+| Which Java does my version need? | 1.17 needs Java 16, 1.18 to 1.20.4 needs Java 17, 1.20.5 and newer needs Java 21. |
