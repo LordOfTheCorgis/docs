@@ -1,0 +1,35 @@
+---
+title: "Setup"
+description: "Start your Minecraft server for the first time and join it."
+---
+
+<Steps>
+  <Step title="Open the Console">
+    Open your server in Lumi-Panel and go to the Console page.
+  </Step>
+  <Step title="Accept the EULA">
+    Minecraft servers won't run until you accept Mojang's EULA. If the console tells you the EULA isn't accepted, open `eula.txt` in [Files](/lumi-panel/management/files), change `eula=false` to `eula=true`, and save. Read the EULA first: it's Mojang's agreement, not ours.
+  </Step>
+  <Step title="Start the server">
+    Press Start. The first boot generates your world and can take a minute. Wait for the console to say the server is done loading.
+  </Step>
+  <Step title="Join">
+    In Minecraft, choose Multiplayer, Add Server, and enter the address and port shown on your server's page. Your game version has to match the server's version.
+  </Step>
+</Steps>
+
+## Make yourself an operator
+
+Operators can run admin commands. Type this in the Console input, using your exact Minecraft name:
+
+```text
+op <your name>
+```
+
+## Pick your software first
+
+A fresh server runs the version it was created with. To change to Fabric or Paper, or to move to another game version, use [Software and mods](/games/minecraft/software-and-mods) while the server is stopped.
+
+<Note>
+  Back up before you change versions. Going to an older version with a world made on a newer one can corrupt it.
+</Note>
