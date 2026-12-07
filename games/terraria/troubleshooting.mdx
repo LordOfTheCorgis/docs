@@ -1,0 +1,38 @@
+---
+title: "Troubleshooting"
+description: "Fixes for the Terraria problems we see most: .NET errors, version mismatches, and builds that won't stick."
+---
+
+## The server stops with a .NET error
+
+If the console says `You must install or update .NET` or that `Microsoft.NETCore.App` was not found, the server's Docker image has an older .NET than TShock needs.
+
+1. Open **Startup**.
+2. Pick **Dotnet 9** in the **Docker Image** list.
+3. Start the server again.
+
+If the list shows only one choice, open a ticket and we'll switch it for you. The crash card on the [Crash reports](/lumi-panel/general/crash-reports) page flags this one in plain English.
+
+## Players can't join: version mismatch
+
+The Terraria version on the server has to match the players' game. TShock releases trail Terraria updates, so right after a Terraria patch, players may be ahead of the server. Wait for the matching TShock release, or have players stay on the older game version.
+
+## Players can't build near spawn
+
+Spawn protection blocks building in a radius around spawn for anyone without permission. Turn it off or shrink the radius on the [Config](/lumi-panel/configuration/game-config) page, or give trusted players a group with build permission. See [Admin and permissions](/games/terraria/admin-and-permissions).
+
+## Players get kicked at login
+
+The Config page limits how many wrong login attempts a player gets. Raise it, or have the player check the password for their `/login`.
+
+## I lost my setup code
+
+It's in the console while setup is active, and saved in `tshock/setup-code.txt`. See [Setup](/games/terraria/setup).
+
+## A plugin does nothing
+
+Check the [Plugins](/games/terraria/plugins) page: version mismatch and missing dependency `.dll` files cause most cases.
+
+## The server crashed
+
+Open [Crash reports](/lumi-panel/general/crash-reports) for a plain-English reason and the console log around it. Include that when you [contact support](/lumi-panel/general/get-help).
